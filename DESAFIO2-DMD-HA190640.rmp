@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="12.0.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="12.0.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="read_excel" compatibility="12.0.001" expanded="true" height="68" name="Estado Civil" width="90" x="45" y="34">
+        <parameter key="excel_file" value="C:\Users\Gemelos\Desktop\estado_civil.xlsx"/>
+        <parameter key="sheet_selection" value="sheet number"/>
+        <parameter key="sheet_number" value="1"/>
+        <parameter key="imported_cell_range" value="A1"/>
+        <parameter key="encoding" value="SYSTEM"/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="date_format" value=""/>
+        <parameter key="time_zone" value="America/Guatemala"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="dinero.true.integer.attribute"/>
+          <parameter key="1" value="casa.true.integer.attribute"/>
+          <parameter key="2" value="estado.true.polynominal.attribute"/>
+          <parameter key="3" value="sexo.true.integer.attribute"/>
+          <parameter key="4" value="auto.true.integer.attribute"/>
+          <parameter key="5" value="edad.true.integer.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="replace" compatibility="12.0.001" expanded="true" height="82" name="Casado (2)" width="90" x="45" y="136">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="estado"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="nominal"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="file_path"/>
+        <parameter key="block_type" value="single_value"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="single_value"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="replace_what" value="casado"/>
+        <parameter key="replace_by" value="2"/>
+      </operator>
+      <operator activated="true" class="replace" compatibility="12.0.001" expanded="true" height="82" name="Soltero" width="90" x="179" y="136">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="estado"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="nominal"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="file_path"/>
+        <parameter key="block_type" value="single_value"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="single_value"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="replace_what" value="soltero"/>
+        <parameter key="replace_by" value="1"/>
+      </operator>
+      <operator activated="true" class="read_excel" compatibility="12.0.001" expanded="true" height="68" name="Primer Compra" width="90" x="45" y="289">
+        <parameter key="excel_file" value="C:\Users\Gemelos\Desktop\primer_compra.xlsx"/>
+        <parameter key="sheet_selection" value="sheet number"/>
+        <parameter key="sheet_number" value="1"/>
+        <parameter key="imported_cell_range" value="A1"/>
+        <parameter key="encoding" value="SYSTEM"/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="date_format" value=""/>
+        <parameter key="time_zone" value="America/Guatemala"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="Primer_Compra.true.polynominal.attribute"/>
+          <parameter key="1" value="Estado Civil.true.integer.attribute"/>
+          <parameter key="2" value="Edad.true.integer.attribute"/>
+          <parameter key="3" value="Sueldo.true.integer.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="replace" compatibility="12.0.001" expanded="true" height="82" name="Divorciado" width="90" x="313" y="136">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="estado"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="nominal"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="file_path"/>
+        <parameter key="block_type" value="single_value"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="single_value"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="replace_what" value="divorciado"/>
+        <parameter key="replace_by" value="3"/>
+      </operator>
+      <operator activated="true" class="replace" compatibility="12.0.001" expanded="true" height="82" name="Viudo" width="90" x="447" y="34">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="estado"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="nominal"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="file_path"/>
+        <parameter key="block_type" value="single_value"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="single_value"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="replace_what" value="viudo"/>
+        <parameter key="replace_by" value="4"/>
+      </operator>
+      <operator activated="true" class="read_excel" compatibility="12.0.001" expanded="true" height="68" name="Whisky" width="90" x="715" y="85">
+        <parameter key="excel_file" value="C:\Users\Gemelos\Desktop\whisky.xlsx"/>
+        <parameter key="sheet_selection" value="sheet number"/>
+        <parameter key="sheet_number" value="1"/>
+        <parameter key="imported_cell_range" value="A1"/>
+        <parameter key="encoding" value="SYSTEM"/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="date_format" value=""/>
+        <parameter key="time_zone" value="America/Guatemala"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="id_Whisky.true.integer.attribute"/>
+          <parameter key="1" value="Precio.true.integer.attribute"/>
+          <parameter key="2" value="Malta.true.integer.attribute"/>
+          <parameter key="3" value="Categoria.true.polynominal.attribute"/>
+          <parameter key="4" value="Añejamiento.true.real.attribute"/>
+          <parameter key="5" value="Calidad.true.integer.attribute"/>
+          <parameter key="6" value="G.true.polynominal.attribute"/>
+          <parameter key="7" value="H.true.polynominal.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:rename" compatibility="12.0.001" expanded="true" height="82" name="Rename" width="90" x="246" y="289">
+        <list key="rename attributes">
+          <parameter key="Estado Civil" value="estado"/>
+          <parameter key="Edad" value="edad"/>
+        </list>
+        <parameter key="from_attribute" value=""/>
+        <parameter key="to_attribute" value=""/>
+      </operator>
+      <operator activated="true" class="nominal_to_numerical" compatibility="12.0.001" expanded="true" height="103" name="Nominal to Numerical" width="90" x="447" y="136">
+        <parameter key="return_preprocessing_model" value="false"/>
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="estado"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="nominal"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="file_path"/>
+        <parameter key="block_type" value="single_value"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="single_value"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="coding_type" value="unique integers"/>
+        <parameter key="use_comparison_groups" value="false"/>
+        <list key="comparison_groups"/>
+        <parameter key="unexpected_value_handling" value="all 0 and warning"/>
+        <parameter key="use_underscore_in_name" value="false"/>
+      </operator>
+      <operator activated="true" class="concurrency:join" compatibility="12.0.001" expanded="true" height="82" name="Join" width="90" x="581" y="238">
+        <parameter key="remove_double_attributes" value="true"/>
+        <parameter key="join_type" value="outer"/>
+        <parameter key="use_id_attribute_as_key" value="false"/>
+        <list key="key_attributes">
+          <parameter key="estado" value="estado"/>
+        </list>
+        <parameter key="keep_both_join_attributes" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.0.001" expanded="true" height="82" name="Generate Attributes" width="90" x="715" y="238">
+        <list key="function_descriptions">
+          <parameter key="cliente_potencial" value="if(Sueldo &gt; 20000, &quot;Si&quot;, &quot;No&quot;)"/>
+          <parameter key="pago_cash" value="if(dinero == 1,&quot;Pago aceptado mediante cash o cheque&quot;,&quot;No se permite tipo de pago&quot;)"/>
+        </list>
+        <parameter key="keep_all_columns" value="true"/>
+        <parameter key="default_time_zone" value="America/Guatemala"/>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.0.001" expanded="true" height="82" name="Set Role" width="90" x="849" y="238">
+        <list key="set_roles">
+          <parameter key="cliente_potencial" value="label"/>
+        </list>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="12.0.001" expanded="true" height="103" name="Filter Examples" width="90" x="983" y="238">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="custom_filters"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="dinero.eq.1 "/>
+          <parameter key="filters_entry_key" value="dinero.eq.3"/>
+          <parameter key="filters_entry_key" value="edad.gt.40"/>
+        </list>
+        <parameter key="filters_logic_and" value="false"/>
+        <parameter key="filters_check_metadata" value="false"/>
+      </operator>
+      <operator activated="true" class="concurrency:parallel_decision_tree" compatibility="12.0.001" expanded="true" height="103" name="Decision Tree" width="90" x="983" y="85">
+        <parameter key="criterion" value="gain_ratio"/>
+        <parameter key="maximal_depth" value="10"/>
+        <parameter key="apply_pruning" value="true"/>
+        <parameter key="confidence" value="0.1"/>
+        <parameter key="apply_prepruning" value="true"/>
+        <parameter key="minimal_gain" value="0.01"/>
+        <parameter key="minimal_leaf_size" value="2"/>
+        <parameter key="minimal_size_for_split" value="4"/>
+        <parameter key="number_of_prepruning_alternatives" value="3"/>
+      </operator>
+      <connect from_op="Estado Civil" from_port="output" to_op="Casado (2)" to_port="example set input"/>
+      <connect from_op="Casado (2)" from_port="example set output" to_op="Soltero" to_port="example set input"/>
+      <connect from_op="Soltero" from_port="example set output" to_op="Divorciado" to_port="example set input"/>
+      <connect from_op="Primer Compra" from_port="output" to_op="Rename" to_port="example set input"/>
+      <connect from_op="Divorciado" from_port="example set output" to_op="Viudo" to_port="example set input"/>
+      <connect from_op="Viudo" from_port="example set output" to_op="Nominal to Numerical" to_port="example set input"/>
+      <connect from_op="Rename" from_port="example set output" to_op="Join" to_port="right"/>
+      <connect from_op="Nominal to Numerical" from_port="example set output" to_op="Join" to_port="left"/>
+      <connect from_op="Join" from_port="join" to_op="Generate Attributes" to_port="table input"/>
+      <connect from_op="Generate Attributes" from_port="table output" to_op="Set Role" to_port="example set input"/>
+      <connect from_op="Set Role" from_port="example set output" to_op="Filter Examples" to_port="example set input"/>
+      <connect from_op="Filter Examples" from_port="example set output" to_op="Decision Tree" to_port="training set"/>
+      <connect from_op="Decision Tree" from_port="model" to_port="result 1"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+    </process>
+  </operator>
+</process>
